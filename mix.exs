@@ -7,7 +7,9 @@ defmodule ExmonLib.MixProject do
       version: "0.1.0",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      name: "exmon_lib",
+      source_url: "https://github.com/evanespen/exmon_lib"
     ]
   end
 
