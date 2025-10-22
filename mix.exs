@@ -9,7 +9,9 @@ defmodule ExmonLib.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       name: "exmon_lib",
-      source_url: "https://github.com/evanespen/exmon_lib"
+      source_url: "https://github.com/evanespen/exmon_lib",
+      description: description(),
+      package: package(),
     ]
   end
 
@@ -24,6 +26,21 @@ defmodule ExmonLib.MixProject do
   defp deps do
     [
       {:ex_doc, "~> 0.31", only: :dev, runtime: false}
+    ]
+  end
+
+  defp description() do
+    "ExmonLib is an Elixir library that provides functionality to extract system metrics and monitoring data from the host system. It collects information about CPU, RAM, disks, filesystem, and uptime."
+  end
+
+
+  defp package() do
+    [
+      name: "exmon_lib",
+      # These are the default files included in the package
+      files: ~w(lib .formatter.exs mix.exs README*),
+      licenses: ["MIT"],
+      links: %{"GitHub" => "https://github.com/evanespen/exmon_lib"}
     ]
   end
 end
